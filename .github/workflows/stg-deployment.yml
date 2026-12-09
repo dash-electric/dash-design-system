@@ -106,6 +106,7 @@ jobs:
         run: |
           echo "Deploying image: ${{ needs.build-image.outputs.image_tag }}"
           gcloud run deploy ${{ env.SERVICE_NAME }} \
+            --ingress internal-and-cloud-load-balancing \
             --image ${{ needs.build-image.outputs.image_tag }} \
             --region ${{ env.REGION }} \
             --platform managed \
