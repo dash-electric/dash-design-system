@@ -114,6 +114,7 @@ jobs:
           if [ -z "${{ vars.RUNTIME_SECRETS }}" ]; then echo "::error::RUNTIME_SECRETS is not set for this environment"; exit 1; fi
           echo "Deploying image: ${{ needs.build-image.outputs.image_tag }}"
           gcloud run deploy ${{ env.SERVICE_NAME }} \
+            --ingress internal-and-cloud-load-balancing \
             --image ${{ needs.build-image.outputs.image_tag }} \
             --region ${{ env.REGION }} \
             --platform managed \
